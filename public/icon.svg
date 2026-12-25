@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="Relate-Me">
+  <defs>
+    <linearGradient id="rm-bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2547" />
+      <stop offset="100%" stop-color="#1E3A6D" />
+    </linearGradient>
+    <clipPath id="rm-clip">
+      <rect x="0" y="0" width="108" height="108" rx="24" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rm-clip)">
+    <rect x="0" y="0" width="108" height="108" fill="url(#rm-bg)" />
+    <path
+      d="M54,36 L54,54 M54,54 L36,68 M54,54 L72,68 M36,42 L54,54 M72,42 L54,54"
+      fill="none"
+      stroke="#FBBF24"
+      stroke-width="4.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="54" cy="31.5" r="7.5" fill="#FFFBEB" />
+    <circle cx="34" cy="40.5" r="6.5" fill="#FBBF24" />
+    <circle cx="74" cy="40.5" r="6.5" fill="#FBBF24" />
+    <circle cx="54" cy="54" r="8" fill="#FFFBEB" />
+    <circle cx="35" cy="71" r="7" fill="#14B8A6" />
+    <circle cx="73" cy="71" r="7" fill="#14B8A6" />
+  </g>
+</svg>

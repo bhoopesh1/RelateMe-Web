@@ -1,0 +1,6 @@
+{
+  "name": "Relate-Me",
+  "description": "Global multilingual family relationship, kinship discovery, and memory platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

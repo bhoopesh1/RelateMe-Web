@@ -1,0 +1,315 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and global multilingual preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "primaryLanguage": { "type": "string", "description": "Primary UI and relationship language code." },
+        "secondaryLanguage": { "type": "string", "description": "Secondary comparison language code." },
+        "comparisonLanguages": { "type": "array", "description": "Additional comparison language codes." },
+        "countryCode": { "type": "string", "description": "Country code for regional terminology." },
+        "regionCode": { "type": "string", "description": "Regional tradition profile code." },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "rtlPreviewEnabled": { "type": "boolean" },
+        "defaultSpaceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "primaryLanguage", "secondaryLanguage", "themeMode", "rtlPreviewEnabled", "createdAt", "updatedAt"]
+    },
+    "FamilySpace": {
+      "title": "FamilySpace",
+      "description": "Shared family workspace boundary isolating people, trees, and relationships.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "spaceName": { "type": "string" },
+        "selfPersonId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "spaceName", "memberUids", "createdAt", "updatedAt"]
+    },
+    "FamilyTree": {
+      "title": "FamilyTree",
+      "description": "Named family tree branch or perspective within a family space.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "treeName": { "type": "string" },
+        "description": { "type": "string" },
+        "branchCategory": { "type": "string" },
+        "referencePersonId": { "type": "string" },
+        "parentTreeId": { "type": "string" },
+        "anchorPersonId": { "type": "string" },
+        "rootPersonIds": { "type": "array" },
+        "personIds": { "type": "array" },
+        "archived": { "type": "boolean" },
+        "approvalRequired": { "type": "boolean" },
+        "version": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "ownerId", "memberUids", "treeName", "archived", "approvalRequired", "version", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Person": {
+      "title": "Person",
+      "description": "Relative profile shared across trees inside a family space without duplication.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "fullName": { "type": "string" },
+        "nickname": { "type": "string" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "NON_BINARY", "OTHER", "UNKNOWN"] },
+        "birthDate": { "type": "string" },
+        "deathDate": { "type": "string" },
+        "age": { "type": "string" },
+        "birthOrder": { "type": "string", "enum": ["ELDER", "YOUNGER", "UNKNOWN"] },
+        "birthOrderRank": { "type": "integer" },
+        "living": { "type": "boolean" },
+        "photoUri": { "type": "string" },
+        "country": { "type": "string" },
+        "state": { "type": "string" },
+        "district": { "type": "string" },
+        "city": { "type": "string" },
+        "place": { "type": "string" },
+        "occupation": { "type": "string" },
+        "languagesSpoken": { "type": "array" },
+        "notes": { "type": "string" },
+        "hiddenFromGuests": { "type": "boolean" },
+        "version": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "ownerId", "memberUids", "fullName", "gender", "birthOrder", "living", "hiddenFromGuests", "version", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "PersonPrivateContact": {
+      "title": "PersonPrivateContact",
+      "description": "PII-isolated private phone, email, and personal notes for a relative.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "personId": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "privateNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "ownerId", "personId", "createdAt", "updatedAt"]
+    },
+    "Relationship": {
+      "title": "Relationship",
+      "description": "Direct stored kinship or custom relationship edge between two people.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "personAId": { "type": "string" },
+        "personBId": { "type": "string" },
+        "relationshipType": { "type": "string", "enum": ["PARENT_CHILD", "PARTNERSHIP", "GUARDIANSHIP", "SIBLING_FALLBACK", "CUSTOM"] },
+        "biologicalStatus": { "type": "string", "enum": ["BIOLOGICAL", "ADOPTIVE", "STEP", "FOSTER", "LEGAL", "CEREMONIAL", "SOCIAL", "UNKNOWN"] },
+        "partnershipStatus": { "type": "string", "enum": ["NONE", "MARRIED", "DIVORCED", "SEPARATED", "WIDOWED"] },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "customForwardLabel": { "type": "string" },
+        "customInverseLabel": { "type": "string" },
+        "symmetric": { "type": "boolean" },
+        "customCategory": { "type": "string" },
+        "customColorToken": { "type": "string" },
+        "customLineStyle": { "type": "string" },
+        "customTemplateId": { "type": "string" },
+        "notes": { "type": "string" },
+        "version": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "ownerId", "memberUids", "personAId", "personBId", "relationshipType", "biologicalStatus", "partnershipStatus", "symmetric", "version", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "CustomRelationTemplate": {
+      "title": "CustomRelationTemplate",
+      "description": "Reusable custom relationship definition created by the user.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "templateName": { "type": "string" },
+        "forwardLabel": { "type": "string" },
+        "inverseLabel": { "type": "string" },
+        "symmetric": { "type": "boolean" },
+        "categoryTag": { "type": "string" },
+        "colorToken": { "type": "string" },
+        "lineStyle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "ownerId", "memberUids", "templateName", "forwardLabel", "inverseLabel", "symmetric", "categoryTag", "colorToken", "lineStyle", "createdAt", "updatedAt"]
+    },
+    "CustomCallingName": {
+      "title": "CustomCallingName",
+      "description": "User or family custom calling name for a person or kinship key in a specific language.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "targetType": { "type": "string", "enum": ["PERSON", "KINSHIP_KEY", "RELATIONSHIP"] },
+        "targetId": { "type": "string" },
+        "languageCode": { "type": "string" },
+        "callingName": { "type": "string" },
+        "transliteration": { "type": "string" },
+        "pronunciation": { "type": "string" },
+        "familyTradition": { "type": "string" },
+        "preferred": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "ownerId", "memberUids", "targetType", "targetId", "languageCode", "callingName", "preferred", "createdAt", "updatedAt"]
+    },
+    "FamilyEvent": {
+      "title": "FamilyEvent",
+      "description": "Birthday, anniversary, or family occasion with reminder support.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "personId": { "type": "string" },
+        "title": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["BIRTHDAY", "WEDDING_ANNIVERSARY", "DEATH_ANNIVERSARY", "FAMILY_FUNCTION", "CUSTOM"] },
+        "eventDate": { "type": "string" },
+        "timezoneId": { "type": "string" },
+        "description": { "type": "string" },
+        "reminderEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "ownerId", "memberUids", "title", "eventType", "eventDate", "timezoneId", "reminderEnabled", "createdAt", "updatedAt"]
+    },
+    "FamilyMemory": {
+      "title": "FamilyMemory",
+      "description": "Family story, tradition, or photo/audio memory linked to relatives.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "memoryType": { "type": "string", "enum": ["PHOTO", "STORY", "TRADITION", "EVENT", "VOICE_NOTE"] },
+        "eventDate": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "voiceNoteUri": { "type": "string" },
+        "linkedPersonIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "ownerId", "memberUids", "title", "memoryType", "linkedPersonIds", "createdAt", "updatedAt"]
+    },
+    "LendingRecord": {
+      "title": "LendingRecord",
+      "description": "Record of lent (given) or borrowed (taken) items linked to a person with given/taken and returning dates.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "personId": { "type": "string" },
+        "personNameSnapshot": { "type": "string" },
+        "direction": { "type": "string", "enum": ["LENT", "BORROWED"] },
+        "itemName": { "type": "string" },
+        "notes": { "type": "string" },
+        "givenOrTakenDate": { "type": "string" },
+        "returnDate": { "type": "string" },
+        "returned": { "type": "boolean" },
+        "version": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "ownerId", "memberUids", "direction", "itemName", "returned", "version", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Invitation": {
+      "title": "Invitation",
+      "description": "Hashed expiring invitation record for sharing a tree.",
+      "type": "object",
+      "properties": {
+        "spaceId": { "type": "string" },
+        "treeId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "EDITOR", "CONTRIBUTOR", "VIEWER"] },
+        "tokenHash": { "type": "string" },
+        "targetEmail": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REVOKED", "EXPIRED"] },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["spaceId", "treeId", "ownerId", "role", "tokenHash", "status", "expiresAtMillis", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user settings and language preferences."
+    },
+    "/spaces/{spaceId}": {
+      "schema": { "$ref": "#/entities/FamilySpace" },
+      "description": "Shared family workspace boundary."
+    },
+    "/spaces/{spaceId}/trees/{treeId}": {
+      "schema": { "$ref": "#/entities/FamilyTree" },
+      "description": "Named family trees within a family space."
+    },
+    "/spaces/{spaceId}/persons/{personId}": {
+      "schema": { "$ref": "#/entities/Person" },
+      "description": "Relative profiles shared across trees in the space."
+    },
+    "/spaces/{spaceId}/privateContacts/{personId}": {
+      "schema": { "$ref": "#/entities/PersonPrivateContact" },
+      "description": "Owner-isolated PII contact details and private notes."
+    },
+    "/spaces/{spaceId}/relationships/{relationshipId}": {
+      "schema": { "$ref": "#/entities/Relationship" },
+      "description": "Direct stored kinship and custom edges."
+    },
+    "/spaces/{spaceId}/customTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/CustomRelationTemplate" },
+      "description": "Reusable custom relationship definitions."
+    },
+    "/spaces/{spaceId}/callingNames/{callingNameId}": {
+      "schema": { "$ref": "#/entities/CustomCallingName" },
+      "description": "Custom multilingual calling names."
+    },
+    "/spaces/{spaceId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/FamilyEvent" },
+      "description": "Birthdays, anniversaries, and family events."
+    },
+    "/spaces/{spaceId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/FamilyMemory" },
+      "description": "Family memories, traditions, and photos."
+    },
+    "/spaces/{spaceId}/lendingItems/{lendingId}": {
+      "schema": { "$ref": "#/entities/LendingRecord" },
+      "description": "Lent and borrowed items ordered by return date."
+    },
+    "/invitations/{inviteId}": {
+      "schema": { "$ref": "#/entities/Invitation" },
+      "description": "Expiring hashed tree invitations."
+    }
+  }
+}
